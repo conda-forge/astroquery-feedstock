@@ -1,7 +1,8 @@
 {% set name = "astroquery" %}
 {% set version = "0.4.12" %}
 {% set sha256 = "dd222dda7a200cd1851914b917236181c3ceffabb8fed9f7be6462396594bcde" %}
-{% set python_min = "3.10" %}
+# Minimum python is lower than conda-forge default, yet we prefer to track it here.
+# {% set python_min = "3.10" %}
 
 package:
   name: {{ name|lower }}
@@ -21,6 +22,8 @@ requirements:
   host:
     - python {{ python_min }}
     - setuptools
+    - setuptools_scm
+    - pip
 
   run:
     - astropy-base >=5.0
