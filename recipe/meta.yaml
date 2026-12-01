@@ -1,7 +1,7 @@
 {% set name = "astroquery" %}
 {% set version = "0.4.12" %}
 {% set sha256 = "dd222dda7a200cd1851914b917236181c3ceffabb8fed9f7be6462396594bcde" %}
-{% set python_min = "3.9" %}
+{% set python_min = "3.10" %}
 
 package:
   name: {{ name|lower }}
@@ -25,13 +25,13 @@ requirements:
 
   run:
     - astropy-base >=5.0
-    - beautifulsoup4 >=4.8
+    - beautifulsoup4 >=4.10
     - html5lib >=0.999
-    - keyring >=15.0
+    - keyring >=23.0
     - python >={{ python_min }}
-    - requests >=2.19
+    - requests >=2.26
     - pyvo >=1.5
-    - numpy >=1.20.0
+    - numpy >=1.22
 
 test:
   requires:
