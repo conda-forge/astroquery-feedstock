@@ -1,6 +1,6 @@
 {% set name = "astroquery" %}
-{% set version = "0.4.11" %}
-{% set sha256 = "5537529bddc7fa07e773d5cd9baca593e3f5d93474edd1914f68e89506042b33" %}
+{% set version = "0.4.12" %}
+{% set sha256 = "dd222dda7a200cd1851914b917236181c3ceffabb8fed9f7be6462396594bcde" %}
 {% set python_min = "3.9" %}
 
 package:
@@ -9,7 +9,7 @@ package:
 
 source:
   fn: {{ name }}-{{ version }}.tar.gz
-  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
+  url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
   sha256: {{ sha256 }}
 
 build:
