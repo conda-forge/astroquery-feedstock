@@ -1,7 +1,8 @@
 {% set name = "astroquery" %}
-{% set version = "0.4.11" %}
-{% set sha256 = "5537529bddc7fa07e773d5cd9baca593e3f5d93474edd1914f68e89506042b33" %}
-{% set python_min = "3.9" %}
+{% set version = "0.4.12" %}
+{% set sha256 = "dd222dda7a200cd1851914b917236181c3ceffabb8fed9f7be6462396594bcde" %}
+# Minimum python is lower than conda-forge default, yet we prefer to track it here.
+# {% set python_min = "3.10" %}
 
 package:
   name: {{ name|lower }}
@@ -9,29 +10,30 @@ package:
 
 source:
   fn: {{ name }}-{{ version }}.tar.gz
-  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
+  url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
   sha256: {{ sha256 }}
 
 build:
-  number: 0
-  # Note: pip-based install fails due to wanting to download astropy-helpers
-  script: python setup.py install --offline --no-git --single-version-externally-managed --record=files.txt
   noarch: python
+  number: 0
+  script: {{ PYTHON }} -m pip install . -vv
 
 requirements:
   host:
     - python {{ python_min }}
     - setuptools
+    - setuptools_scm
+    - pip
 
   run:
     - astropy-base >=5.0
-    - beautifulsoup4 >=4.8
+    - beautifulsoup4 >=4.10
     - html5lib >=0.999
-    - keyring >=15.0
+    - keyring >=23.0
     - python >={{ python_min }}
-    - requests >=2.19
+    - requests >=2.26
     - pyvo >=1.5
-    - numpy >=1.20.0
+    - numpy >=1.22
 
 test:
   requires:
